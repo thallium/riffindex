@@ -38,7 +38,8 @@ jobs:
           docker build --build-arg SOURCE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t riffindex:test .
           docker run -d --name smoke -p 127.0.0.1:8080:8080 riffindex:test
           trap 'docker rm -f smoke' EXIT
-          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:8080/ | grep 'Riff Index' > /dev/null
+          curl --retry 10 --retry-delay 1 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8080/ -o /tmp/home.html || { docker logs smoke; exit 1; }
+          grep -q "Riff Index" /tmp/home.html
       - name: Publish tested image
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
