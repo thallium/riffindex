@@ -1,0 +1,81 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Riff Index</title>
+<style>
+*{box-sizing:border-box}body{--bg:#111314;--panel:#1b1e20;--text:#f6f3ed;--sub:#b2b8ba;--line:#343839;--gold:#ffc260;margin:auto;width:min(1090px,92%);background:var(--bg);color:var(--text);font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+body.light{--bg:#faf8f3;--panel:white;--text:#191919;--sub:#53595b;--line:#dedbd4;--gold:#894300}
+a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,button:hover,button.on,.accent{color:var(--gold)}
+button,input,select{font:inherit;background:transparent;color:inherit;border:none;min-height:46px}button{padding:0 12px}input{min-width:0;flex:1;padding:0 14px}input::placeholder{color:var(--sub)}:focus-visible{outline:3px solid var(--gold)}
+header,form,nav,.controls,.row,footer,.brand{display:flex;align-items:center;gap:16px}header,footer,.controls{justify-content:space-between}header{padding:20px 0 24px}.brand{font-weight:850;font-size:22px;letter-spacing:-1px;gap:9px}svg{color:var(--gold)}
+form,select,#theme{background:var(--panel);border:1px solid var(--line);border-radius:9px;font-size:16px}form{width:min(52%,500px);gap:0}form button{color:var(--gold);font-weight:650}select{padding:0 10px}
+.hero{display:flex;align-items:center;gap:5%;border-block:1px solid var(--line);padding:32px 0}.hero img{width:40%;aspect-ratio:1.68;object-fit:cover;border-radius:8px;filter:grayscale(100%)}.hero img.cover{width:26%;aspect-ratio:1;filter:none}.hero div{flex:1;min-width:0}
+small,.label{font:bold 14px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold)}
+h1{margin:10px 0 14px;font-size:clamp(36px,5.3vw,76px);line-height:1.04;letter-spacing:-.045em}h2{font-size:24px;letter-spacing:-.6px;margin:0}p{margin:6px 0;color:var(--sub)}
+nav{border-bottom:1px solid var(--line);gap:28px}nav button{padding:14px 0;border-bottom:3px solid transparent;font-weight:650;color:var(--sub)}nav .on{border-color:currentColor}
+.controls{margin:24px 0 16px;flex-wrap:wrap;gap:8px}.row{padding:16px 14px;border-bottom:1px solid var(--line)}a.row:hover{background:var(--panel)}.grow{flex:1;min-width:0}.year,.score{font:16px ui-monospace,monospace;color:var(--sub)}.year{width:52px}.score{color:var(--gold);font-weight:bold}span.sub{display:block;color:var(--sub);font-size:15px}summary{cursor:pointer;padding:14px 0;color:var(--gold)}footer{margin:40px 0;color:var(--sub);font-size:15px;flex-wrap:wrap}footer a{text-decoration:underline}article{max-width:780px}dl{display:grid;grid-template-columns:30% 1fr;gap:16px}dd{margin:0}dt{color:var(--sub)}#note{color:var(--sub);font-size:15px;margin-bottom:12px}
+@media(max-width:680px){header{flex-wrap:wrap;gap:12px;padding:14px 0}form{order:3;width:100%}.hero{flex-direction:column;align-items:start;gap:18px;padding:20px 0}.hero img{width:100%;aspect-ratio:2.35}.hero img.cover{width:50%}nav{justify-content:space-between;gap:4px;font-size:16px}.row{padding:14px 0;gap:9px}.year{width:40px;font-size:15px}.controls{margin:16px 0 6px}h2{font-size:21px}dl{display:block}dd{margin-bottom:14px}dt{font-size:15px}.brand{font-size:20px}}
+</style>
+<header><a class=brand href="#/bands/At_the_Gates/43"><svg width="34" height="34" viewBox="0 0 34 34" stroke="currentColor" stroke-width="4"><path d="M3 13v9M10 6v23M17 1v32M24 8v18M31 12v10"/></svg>Riff Index</a>
+<form><input aria-label="Band name" required maxlength=100 placeholder="Search bands…" type=search><button>Search</button></form><button id=theme>Light</button></header>
+<div id=note></div><main aria-live=polite></main><footer><span>Unofficial reader · Encyclopaedia Metallum</span><a id=source>Open Metal Archives ↗</a></footer>
+<script>
+const sample=null;
+const $=s=>document.querySelector(s),main=$('main'),site='https://www.metal-archives.com',home='/bands/At_the_Gates/43';
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const route=p=>esc(sample&&!sample[p]?site+p:'#'+p);
+const row=(p,title,sub='',year='',score='')=>`<a class="row" href="${route(p)}">${year?'<span class=year>'+esc(year)+'</span>':''}<div class=grow><b>${esc(title)}</b><span class=sub>${esc(sub)}</span></div><span class=score>${esc(score)}</span>›</a>`;
+const list=rows=>rows.map(([name,role])=>`<div class=row><div><b>${esc(name)}</b><span class=sub>${esc(role)}</span></div></div>`).join('')||'<p>No entries available.</p>';
+const facts=d=>'<article><dl>'+Object.entries(d.facts).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></article>';
+function theme(light){
+ document.body.classList.toggle('light',light);$('#theme').textContent=light?'Dark':'Light';
+ try{localStorage.look=light?'light':'dark'}catch{}
+}
+try{theme(localStorage.look==='light')}catch{}
+$('#theme').onclick=()=>theme(!document.body.classList.contains('light'));
+$('form').onsubmit=e=>{e.preventDefault();let q=$('input').value.trim();if(q)location.hash='?'+encodeURIComponent(q)};
+function show(d){
+ const f=d.facts,b=!!d.members;
+ document.title=d.name+' · Riff Index';
+ main.innerHTML=`<section class=hero><div>${b?'<small>'+esc(f.Genre||'Band')+'</small>':'<a class=accent href="'+route(d.back)+'">← '+esc(d.band)+'</a>'}<h1>${esc(d.name)}</h1><p>${esc((b?[f.Location,f['Country of origin']]:[f.Type,f['Release date']]).filter(Boolean).join(' · '))}</p><p>${esc((b?[f['Formed in']?'Formed in '+f['Formed in']:'',f.Status]:[f.Label]).filter(Boolean).join(' · '))}</p></div>${d.photo?'<img alt="" class="'+(b?'':'cover')+'" src="'+esc(d.photo)+'">':''}</section><nav></nav><section id=panel></section>`;
+ if($('img'))$('img').onerror=e=>e.target.remove();
+ const names=b?['Discography','Members','Details']:['Tracks','Lineup','Details'];
+ $('nav').innerHTML=names.map(n=>'<button>'+n+'</button>').join('');
+ const panel=$('#panel');
+ document.querySelectorAll('nav button').forEach((button,i)=>button.onclick=()=>{
+  $('nav .on')?.classList.remove('on');button.classList.add('on');
+  if(i===2){panel.innerHTML=facts(d);return}
+  if(!b){panel.innerHTML=i?list(d.lineup):d.tracks.map(([n,t,l])=>'<div class=row><span class=year>'+esc(n)+'</span><b class=grow>'+esc(t)+'</b><span class=year>'+esc(l)+'</span></div>').join('')||'<p>Track list unavailable.</p>';return}
+  if(!i&&!d.albums){panel.innerHTML='<p>Discography unavailable. Try the source link below.</p>';return}
+  const opts=i?Object.keys(d.members).filter(k=>d.members[k].length):['All releases',...new Set(d.albums.map(a=>a[2]))];
+  panel.innerHTML='<div class=controls><h2></h2><select aria-label="Filter '+names[i]+'">'+opts.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select>'+(i?'':'<button id=sort>Oldest first ↑</button>')+'</div><div id=rows></div>';
+  let reverse=false;
+  function draw(){
+   let v=$('select').value,items=i?d.members[v]||[]:d.albums.filter(a=>v==='All releases'||a[2]===v);
+   if(reverse)items.reverse();
+   $('h2').textContent=items.length+(i?' musicians':' releases');
+   $('#rows').innerHTML=i?list(items):items.map(([p,n,t,y,r])=>row(p,n,t,y,r.match(/\d+%/)?.[0])).join('')||'<p>No releases found.</p>';
+  }
+  $('select').onchange=draw;
+  if(!i)$('#sort').onclick=()=>{reverse=!reverse;$('#sort').textContent=reverse?'Newest first ↓':'Oldest first ↑';draw()};
+  draw()
+ });
+ $('nav button').click()
+}
+let seq=0;
+async function load(){
+ const id=++seq,h=location.hash.slice(1)||home,q=h.startsWith('?')?decodeURIComponent(h.slice(1)):'';
+ $('input').value=q;$('#source').href=site+(q?'/search?type=band_name&searchString='+encodeURIComponent(q):'/'+h.replace(/^\/+/,''));scrollTo(0,0);
+ main.innerHTML='<p>Loading the archive…</p>';
+ try{
+ let data;
+ if(sample){
+ $('#note').textContent='Preview · Search '+Object.values(sample).filter(d=>d.members).map(d=>d.name).join(', ')+'. Other releases open on Metal Archives.';
+ data=q?Object.entries(sample).filter(([p,d])=>d.members&&d.name.toLowerCase().includes(q.toLowerCase())).map(([p,d])=>[p,d.name,d.facts.Genre,d.facts['Country of origin']]):sample[h];
+ }else{
+ let res=await fetch('/api?'+new URLSearchParams(q?{q}:{p:h}));if(!res.ok)throw Error();data=await res.json()
+ }
+ if(id!==seq)return;
+ if(q){document.title='Search · Riff Index';main.innerHTML='<h2>Results for “'+esc(q)+'”</h2>'+(data.map(([p,n,g,c])=>row(p,n,[g,c].join(' · '))).join('')||'<p>No matching bands. Try a shorter name.</p>')}
+ else show(data)
+ }catch{if(id===seq){main.innerHTML='<p>Couldn’t load this page. Try again or open the source below.</p><button>Retry</button>';main.querySelector('button').onclick=load}}
+}
+onhashchange=load;load()
+</script></html>
