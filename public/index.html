@@ -23,7 +23,7 @@ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const route=p=>esc(sample&&!sample[p]?site+p:'#'+p);
 const row=(p,title,sub='',year='',score='')=>`<a class="row" href="${route(p)}">${year?'<span class=year>'+esc(year)+'</span>':''}<div class=grow><b>${esc(title)}</b><span class=sub>${esc(sub)}</span></div><span class=score>${esc(score)}</span>›</a>`;
 const list=rows=>rows.map(([name,role])=>`<div class=row><div><b>${esc(name)}</b><span class=sub>${esc(role)}</span></div></div>`).join('')||'<p>No entries available.</p>';
-const facts=d=>'<article><dl>'+Object.entries(d.facts).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(d.band_comment?`<h2>Band notes</h2><div style="white-space:pre-line;overflow-wrap:anywhere;line-height:1.6">${esc(d.band_comment)}</div>`:'')+'</article>';
+const facts=d=>'<article><dl>'+Object.entries(d.facts).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></article>';
 function theme(light){
  document.body.classList.toggle('light',light);$('#theme').textContent=light?'Dark':'Light';
  try{localStorage.look=light?'light':'dark'}catch{}
@@ -31,11 +31,49 @@ function theme(light){
 try{theme(localStorage.look==='light')}catch{}
 $('#theme').onclick=()=>theme(!document.body.classList.contains('light'));
 $('form').onsubmit=e=>{e.preventDefault();let q=$('input').value.trim();if(q)location.hash='?'+encodeURIComponent(q)};
-function show(d){
+function showNotes(d,path){
+ const preview=d.band_comment||'';
+ if(!preview&&!d.has_more)return;
+ const section=document.createElement('section');
+ section.innerHTML='<h2>Band notes</h2><div style="white-space:pre-line;overflow-wrap:anywhere;line-height:1.6"></div>';
+ $('nav').before(section);
+ const body=section.querySelector('div');
+ body.textContent=preview;
+ if(!d.has_more)return;
+ const button=document.createElement('button'),status=document.createElement('span');
+ button.className='accent';
+ button.textContent='Read more';
+ button.setAttribute('aria-expanded','false');
+ status.setAttribute('role','status');
+ section.append(button,status);
+ let full,expanded=false;
+ button.onclick=async()=>{
+  if(!full){
+   button.disabled=true;
+   status.textContent='Loading notes…';
+   try{
+    const res=await fetch('/api?'+new URLSearchParams({p:path,notes:'full'}));
+    if(!res.ok)throw Error();
+    full=(await res.json()).band_comment;
+    if(!full)throw Error();
+    status.textContent='';
+   }catch{
+    status.textContent='Could not load the full notes. Try again.';
+    return;
+   }finally{button.disabled=false}
+  }
+  expanded=!expanded;
+  body.textContent=expanded?full:preview;
+  button.textContent=expanded?'Read less':'Read more';
+  button.setAttribute('aria-expanded',String(expanded));
+ };
+}
+function show(d,path){
  const f=d.facts,b=!!d.members;
  document.title=d.name+' · Riff Index';
  main.innerHTML=`<section class=hero><div>${b?'<small>'+esc(f.Genre||'Band')+'</small>':'<a class=accent href="'+route(d.back)+'">← '+esc(d.band)+'</a>'}<h1>${esc(d.name)}</h1><p>${esc((b?[f.Location,f['Country of origin']]:[f.Type,f['Release date']]).filter(Boolean).join(' · '))}</p><p>${esc((b?[f['Formed in']?'Formed in '+f['Formed in']:'',f.Status]:[f.Label]).filter(Boolean).join(' · '))}</p></div>${d.photo?'<img alt="" class="'+(b?'':'cover')+'" src="'+esc(d.photo)+'">':''}</section><nav></nav><section id=panel></section>`;
  if($('img'))$('img').onerror=e=>e.target.remove();
+ if(b)showNotes(d,path);
  const names=b?['Discography','Members','Details']:['Tracks','Lineup','Details'];
  $('nav').innerHTML=names.map(n=>'<button>'+n+'</button>').join('');
  const panel=$('#panel');
@@ -46,6 +84,8 @@ function show(d){
   if(!i&&!d.albums){panel.innerHTML='<p>Discography unavailable. Try the source link below.</p>';return}
   const opts=i?Object.keys(d.members).filter(k=>d.members[k].length):['All releases',...new Set(d.albums.map(a=>a[2]))];
   panel.innerHTML='<div class=controls><h2></h2><select aria-label="Filter '+names[i]+'">'+opts.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select>'+(i?'':'<button id=sort>Oldest first ↑</button>')+'</div><div id=rows></div>';
+  const preferred=i?'current':'Full-length';
+  if(opts.includes(preferred)) $('select').value=preferred;
   let reverse=false;
   function draw(){
    let v=$('select').value,items=i?d.members[v]||[]:d.albums.filter(a=>v==='All releases'||a[2]===v);
@@ -85,7 +125,7 @@ async function load(){
  }
  if(id!==seq)return;
  if(q){document.title='Search · Riff Index';main.innerHTML='<h2>Results for “'+esc(q)+'”</h2>'+(data.map(([p,n,g,c])=>row(p,n,[g,c].join(' · '))).join('')||'<p>No matching bands. Try a shorter name.</p>')}
- else show(data)
+ else show(data,h)
  }catch(err){if(id===seq){main.innerHTML='<p>'+esc(err.message)+'</p><p><a class=accent href="'+esc($('#source').href)+'">Open on Metal Archives ↗</a></p><button>Retry</button>';main.querySelector('button').onclick=load}}
 }
 onhashchange=load;load()

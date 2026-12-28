@@ -4,7 +4,7 @@ import re
 from flask import Flask, jsonify, request
 from patchright.sync_api import Error as BrowserError, TimeoutError as BrowserTimeoutError
 
-from server import ArchiveHTTPError, details, search
+from server import ArchiveHTTPError, details, full_comment, search
 
 app = Flask(__name__, static_folder="public", static_url_path="/public")
 PAGE = re.compile(r'/(bands/[^/?#]+|albums/[^/?#]+/[^/?#]+)/[0-9]+')
@@ -28,7 +28,10 @@ def api():
         if 1 <= len(query) <= 100:
             result = search(query)
         elif len(path) < 800 and PAGE.fullmatch(path):
-            result = details(path)
+            if path.startswith('/bands/') and request.args.get('notes') == 'full':
+                result = dict(band_comment=full_comment(path))
+            else:
+                result = details(path)
         else:
             return jsonify(error="Invalid search or archive path"), 400
     except ArchiveHTTPError as error:

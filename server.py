@@ -119,10 +119,7 @@ def search(query):
             results.append([link(a),txt(a),txt(soup(row[1])),txt(soup(row[2]))])
     return results
 
-def band_comment(doc):
-    comment = doc.select_one('#band_comment, .band_comment')
-    if not comment:
-        return ''
+def comment_text(comment):
     for control in comment.select('a, button'):
         if txt(control).lower().rstrip('.…') in ('read more', 'read less'):
             control.decompose()
@@ -131,6 +128,16 @@ def band_comment(doc):
     for paragraph in comment.select('p'):
         paragraph.insert_after('\n\n')
     return '\n'.join(' '.join(line.split()) for line in comment.get_text().splitlines()).strip()
+
+def full_comment(path):
+    doc = soup(get('/band/read-more/id/' + path.split('/')[-1]))
+    comment = doc.select_one('#band_comment, .band_comment')
+    if not comment and doc.head:
+        raise ValueError('Expected a comment fragment')
+    text = comment_text(comment or doc)
+    if not text:
+        raise ValueError('Empty comment')
+    return text
 
 def details(path):
     band=path.startswith('/bands/')
@@ -143,7 +150,10 @@ def details(path):
     data=dict(name=txt(info.h1),photo=img if img.startswith(ROOT+'/images/') else '',
               facts={txt(dt).rstrip(':'):txt(dt.find_next_sibling('dd')) for dt in info.select('dl dt')})
     if band:
-        data['band_comment']=band_comment(doc)
+        comment = doc.select_one('#band_comment, .band_comment')
+        data['has_more'] = bool(comment and any(
+            txt(a).lower().rstrip('.…') == 'read more' for a in comment.select('a, button')))
+        data['band_comment'] = comment_text(comment) if comment else ''
         data['members']={}
         for group in ('current','past','live','all'):
             data['members'][group]=[[txt(c) for c in tr.select('td')[:2]]
