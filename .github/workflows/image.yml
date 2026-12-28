@@ -46,5 +46,6 @@ jobs:
         run: |
           while IFS= read -r tag; do
             docker tag riffindex:test "$tag"
-            docker push "$tag"
+            docker push --platform linux/amd64 "$tag"
+            docker buildx imagetools inspect "$tag"
           done <<< "$TAGS"
