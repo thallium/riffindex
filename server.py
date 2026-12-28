@@ -1,19 +1,19 @@
 import logging
 import json, time, threading
-from urllib.parse import urlsplit
-import requests
+from urllib.parse import urlencode, urlsplit
 from bs4 import BeautifulSoup
+from patchright.sync_api import Error as BrowserError, sync_playwright
 
 ROOT = 'https://www.metal-archives.com'
+TIMEOUT_MS = 15000
 
 class ArchiveHTTPError(ValueError):
     """Keep only bounded diagnostics, never upstream HTML or credentials."""
 
-    def __init__(self, response, path):
-        status = response.status_code
+    def __init__(self, status, headers, body, path):
         super().__init__(status)
-        headers = response.headers
-        sample = response.content[:16384].lower()
+        headers = {k.lower(): v for k, v in headers.items()}
+        sample = body[:16384].lower()
         endpoint = {'bands': 'band', 'albums': 'album', 'search': 'search',
                     'band': 'discography'}.get(path.split('/')[1], 'other')
         challenge = headers.get('cf-mitigated', '').lower() == 'challenge'
@@ -34,8 +34,8 @@ class ArchiveHTTPError(ValueError):
             'status': status,
             'reason': reason,
             'cloudflare_challenge': challenge,
-            'retry_after_present': 'Retry-After' in headers,
-            'html': 'text/html' in headers.get('Content-Type', '').lower(),
+            'retry_after_present': 'retry-after' in headers,
+            'html': 'text/html' in headers.get('content-type', '').lower(),
         }
         logging.getLogger(__name__).warning('Archive response %s', self.diagnostics)
 
@@ -43,15 +43,59 @@ class ArchiveHTTPError(ValueError):
 cache = {}
 lock = threading.Lock()
 
+def _response_headers(response):
+    try:
+        headers = response.all_headers()
+    except BrowserError:
+        headers = response.headers
+    return {k.lower(): v for k, v in headers.items()}
+
+def _first_redirect_response(response):
+    req = getattr(response, 'request', None)
+    earliest = None
+    while req is not None and getattr(req, 'redirected_from', None) is not None:
+        req = req.redirected_from
+        earliest = req
+    return earliest.response() if earliest is not None else None
+
+def _fetch(url, path):
+    # Launch and close per cache miss inside the lock because Patchright's sync API is thread-affine.
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            page = browser.new_page()
+            page.set_default_timeout(TIMEOUT_MS)
+            response = page.goto(url, wait_until='commit', timeout=TIMEOUT_MS)
+            if response is None:
+                raise BrowserError('No HTTP response received')
+            redirect = _first_redirect_response(response)
+            if redirect is not None:
+                raise ArchiveHTTPError(redirect.status, _response_headers(redirect), b'', path)
+            status = response.status
+            headers = _response_headers(response)
+            if 300 <= status < 400:
+                raise ArchiveHTTPError(status, headers, b'', path)
+            try:
+                body = response.body()
+            except BrowserError:
+                if status == 200:
+                    raise
+                body = b''
+            if status != 200:
+                raise ArchiveHTTPError(status, headers, body, path)
+            return body
+        finally:
+            browser.close()
+
 def get(path, params=None):
     key = (path, str(params))
     with lock:
         if key in cache and time.time()-cache[key][0]<3600:
             return cache[key][1]
-        r = requests.get(ROOT+path, params=params, timeout=15, allow_redirects=False)
-        if r.is_redirect or r.status_code != 200:
-            raise ArchiveHTTPError(r, path)
-        data = r.content.decode('utf-8','replace')
+        url = ROOT + path
+        if params:
+            url = f'{url}?{urlencode(params)}'
+        data = _fetch(url, path).decode('utf-8','replace')
         if len(cache)>=100:
             cache.pop(next(iter(cache)))
         cache[key] = time.time(), data
@@ -96,7 +140,7 @@ def details(path):
             if rows.select_one('table'):
                 data['albums']=[[link(tr.a),*[txt(c) for c in tr.select('td')[:4]]]
                                 for tr in rows.select('tbody tr') if tr.a and len(tr.select('td'))>=4]
-        except (ValueError, requests.RequestException):
+        except (ValueError, BrowserError):
             pass
     else:
         data.update(band=txt(info.h2),back=link(info.select_one('h2 a')),

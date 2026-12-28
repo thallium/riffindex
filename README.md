@@ -2,7 +2,7 @@
 
 Unzip and run `docker compose up -d --build` in this directory on your home server. Open http://localhost:8080 there or http://YOUR-NUC-IP:8080 from a phone on the same trusted network. Replace YOUR-NUC-IP with the server's LAN address. Stop with `docker compose down`. Keep port 8080 private. The server has no accounts or authentication.
 
-For local Python 3.12 use `python -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/flask --app app run --port 8080`. This listens only on localhost by default.
+For local Python 3.12 use `python -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, `.venv/bin/patchright install chromium`, and `.venv/bin/flask --app app run --port 8080`. This listens only on localhost by default.
 
 Search for bands by name. Select a release to read its track list. Use browser Back to return to a band. The logo opens At the Gates. Ratings show the archive's review percentage. Results are limited to the first page supplied by Metal Archives.
 
@@ -20,6 +20,4 @@ This publishes images only. It does not update running containers.
 
 ## Vercel
 
-Import thallium/riffindex from GitHub. Select Flask, keep the repository root and default build settings, and deploy. No environment variables or container registry credentials are needed. For personal use, restrict deployment access if available on your plan.
-
-Vercel loads app.py, serves public/index.html, and can cache successful API responses for five minutes. The one-hour Python cache is local to each warm instance. To check deployment, search for At the Gates and open an album. A 502 indicates a failed archive lookup. Check the function logs for upstream errors.
+Vercel serverless Python functions do not include the Chromium system libraries or disk footprint required by Patchright, so deploy with Docker or a local Python environment instead.

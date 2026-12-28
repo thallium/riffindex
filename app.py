@@ -1,8 +1,8 @@
-"""Shared Flask entry point for Vercel and Docker."""
+"""Shared Flask entry point for Riff Index."""
 import re
 
-import requests
 from flask import Flask, jsonify, request
+from patchright.sync_api import Error as BrowserError, TimeoutError as BrowserTimeoutError
 
 from server import ArchiveHTTPError, details, search
 
@@ -35,9 +35,9 @@ def api():
         d = error.diagnostics
         return jsonify(error=f"Metal Archives returned HTTP {d['status']}. {d['reason']}.",
                        diagnostics=d), 502, {"Cache-Control": "no-store"}
-    except requests.Timeout:
+    except BrowserTimeoutError:
         return jsonify(error="Metal Archives timed out."), 504
-    except requests.RequestException:
+    except BrowserError:
         app.logger.warning("Archive network failure")
         return jsonify(error="The server could not reach Metal Archives."), 502
     except (ValueError, KeyError, IndexError, TypeError):
