@@ -1,11 +1,44 @@
+import logging
 import json, time, threading
 from urllib.parse import urlsplit
 import requests
 from bs4 import BeautifulSoup
 
 ROOT = 'https://www.metal-archives.com'
+
 class ArchiveHTTPError(ValueError):
-    pass
+    """Keep only bounded diagnostics, never upstream HTML or credentials."""
+
+    def __init__(self, response, path):
+        status = response.status_code
+        super().__init__(status)
+        headers = response.headers
+        sample = response.content[:16384].lower()
+        endpoint = {'bands': 'band', 'albums': 'album', 'search': 'search',
+                    'band': 'discography'}.get(path.split('/')[1], 'other')
+        challenge = headers.get('cf-mitigated', '').lower() == 'challenge'
+        if challenge:
+            reason = 'Cloudflare browser challenge'
+        elif status == 429:
+            reason = 'Rate limited'
+        elif status == 403 and b'you have been blocked' in sample:
+            reason = 'Block page returned'
+        elif status == 403:
+            reason = 'Access denied, cause unspecified'
+        elif 300 <= status < 400:
+            reason = 'Unexpected redirect'
+        else:
+            reason = 'Upstream HTTP error'
+        self.diagnostics = {
+            'endpoint': endpoint,
+            'status': status,
+            'reason': reason,
+            'cloudflare_challenge': challenge,
+            'retry_after_present': 'Retry-After' in headers,
+            'html': 'text/html' in headers.get('Content-Type', '').lower(),
+        }
+        logging.getLogger(__name__).warning('Archive response %s', self.diagnostics)
+
 
 cache = {}
 lock = threading.Lock()
@@ -17,7 +50,7 @@ def get(path, params=None):
             return cache[key][1]
         r = requests.get(ROOT+path, params=params, timeout=15, allow_redirects=False)
         if r.is_redirect or r.status_code != 200:
-            raise ArchiveHTTPError(r.status_code)
+            raise ArchiveHTTPError(r, path)
         data = r.content.decode('utf-8','replace')
         if len(cache)>=100:
             cache.pop(next(iter(cache)))

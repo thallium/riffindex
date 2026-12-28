@@ -32,14 +32,16 @@ def api():
         else:
             return jsonify(error="Invalid search or archive path"), 400
     except ArchiveHTTPError as error:
-        return jsonify(error=f"Metal Archives returned HTTP {error.args[0]}."), 502
+        d = error.diagnostics
+        return jsonify(error=f"Metal Archives returned HTTP {d['status']}. {d['reason']}.",
+                       diagnostics=d), 502, {"Cache-Control": "no-store"}
     except requests.Timeout:
         return jsonify(error="Metal Archives timed out."), 504
     except requests.RequestException:
-        app.logger.exception("Network failure")
+        app.logger.warning("Archive network failure")
         return jsonify(error="The server could not reach Metal Archives."), 502
     except (ValueError, KeyError, IndexError, TypeError):
-        app.logger.exception("Archive lookup failed")
+        app.logger.warning("Archive parsing failed")
         return jsonify(error="Unexpected data from Metal Archives."), 502
 
     response = jsonify(result)
