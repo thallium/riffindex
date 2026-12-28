@@ -10,13 +10,48 @@ permissions:
   packages: write
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  build:
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Set image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and test image before publishing
+        run: |
+          docker build --provenance=false --build-arg SOURCE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t riffindex:test .
+          docker run -d --name smoke -p 127.0.0.1:8080:8080 riffindex:test
+          trap 'docker rm -f smoke' EXIT
+          curl --retry 10 --retry-delay 1 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8080/ -o /tmp/home.html || { docker logs smoke; exit 1; }
+          grep -q "Riff Index" /tmp/home.html
+      - name: Publish tested architecture
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(docker image inspect riffindex:test --format '{{.Architecture}}')" = "$ARCH"
+          ref="$IMAGE:build-$GITHUB_RUN_ID-$ARCH"
+          docker tag riffindex:test "$ref"
+          docker push --platform "linux/$ARCH" "$ref"
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - name: Set image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - uses: docker/login-action@v3
@@ -33,19 +68,13 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=long
             type=ref,event=tag
-      - name: Build and test image before publishing
-        run: |
-          docker build --build-arg SOURCE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t riffindex:test .
-          docker run -d --name smoke -p 127.0.0.1:8080:8080 riffindex:test
-          trap 'docker rm -f smoke' EXIT
-          curl --retry 10 --retry-delay 1 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8080/ -o /tmp/home.html || { docker logs smoke; exit 1; }
-          grep -q "Riff Index" /tmp/home.html
-      - name: Publish tested image
+      - name: Combine tested images and verify platforms
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
         run: |
+          ref="$IMAGE:build-$GITHUB_RUN_ID"
           while IFS= read -r tag; do
-            docker tag riffindex:test "$tag"
-            docker push --platform linux/amd64 "$tag"
-            docker buildx imagetools inspect "$tag"
+            docker buildx imagetools create -t "$tag" "$ref-amd64" "$ref-arm64"
+            docker buildx imagetools inspect --raw "$tag" | jq -e '
+              [.manifests[].platform | select(.os=="linux") | .architecture] | sort == ["amd64","arm64"]'
           done <<< "$TAGS"

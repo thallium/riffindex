@@ -10,7 +10,7 @@ This unofficial personal reader requests public pages on demand and caches up to
 
 ## GitHub Container Registry
 
-Push main to publish latest and a sha-<full commit> tag. Push a v-prefixed tag to publish that version. You can also run Publish Riff Index in Actions. The workflow uses the repository token and tests the Linux amd64 container before pushing.
+Push main to publish latest and a sha-<full commit> tag. Push a v-prefixed tag to publish that version. You can also run Publish Riff Index in Actions. The workflow uses the repository token and tests Linux amd64 and arm64 containers on native runners before publishing a shared tag. Docker automatically selects the host architecture.
 
 After the first successful build, replace OWNER with your lowercase GitHub username. For a private package, authenticate Docker to ghcr.io with package read access first.
 
