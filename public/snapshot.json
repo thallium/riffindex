@@ -1,0 +1,1834 @@
+{
+  "/bands/At_the_Gates/43": {
+    "name": "At the Gates",
+    "photo": "https://www.metal-archives.com/images/4/3/43_photo.jpg?3715",
+    "facts": {
+      "Country of origin": "Sweden",
+      "Location": "Gothenburg, V\u00e4stra G\u00f6taland",
+      "Status": "Active",
+      "Formed in": "1990",
+      "Genre": "Melodic Death Metal",
+      "Themes": "Inner struggles, Death, Anti-religion, Society, Pessimism",
+      "Current label": "Century Media Records",
+      "Years active": "1990 (as The Dwellers at the Gates of Silent Memory ), 1990-1996, 2007-2008, 2010-present"
+    },
+    "members": {
+      "current": [
+        [
+          "Jonas Bj\u00f6rler",
+          "Bass (1990-1992, 1992-1996, 2007-2008, 2010-present), Drums (1990)"
+        ],
+        [
+          "Adrian Erlandsson",
+          "Drums (1990-1996, 2007-2008, 2010-present)"
+        ],
+        [
+          "Anders Bj\u00f6rler",
+          "Guitars (1990-1996, 2007-2008, 2010-2017, 2022-present)"
+        ],
+        [
+          "Martin Larsson",
+          "Guitars (1993-1996, 2007-2008, 2010-present)"
+        ]
+      ],
+      "past": [
+        [
+          "Bj\u00f6rn Mankner",
+          "Bass (1990)"
+        ],
+        [
+          "Alf Svensson",
+          "Guitars (1990-1993)"
+        ],
+        [
+          "Tomas Lindberg",
+          "Vocals (1990-1996, 2007-2008, 2010-2025)"
+        ],
+        [
+          "Cliff Lundberg",
+          "Bass (1992)"
+        ],
+        [
+          "Jonas St\u00e5lhammar",
+          "Guitars (2017-2022)"
+        ]
+      ],
+      "live": [
+        [
+          "Jesper Jarold",
+          "Violin (1991)"
+        ],
+        [
+          "Tony Andersson",
+          "Bass (1992)"
+        ],
+        [
+          "Ola Englund",
+          "Bass (2019)"
+        ],
+        [
+          "Dirk Verbeuren",
+          "Drums (2019)"
+        ],
+        [
+          "Patrik Jensen",
+          "Guitars (2022)"
+        ],
+        [
+          "Daniel Mart\u00ednez",
+          "Guitars (2022)"
+        ]
+      ],
+      "all": [
+        [
+          "Jonas Bj\u00f6rler",
+          "Bass (1990-1992, 1992-1996, 2007-2008, 2010-present), Drums (1990)"
+        ],
+        [
+          "Adrian Erlandsson",
+          "Drums (1990-1996, 2007-2008, 2010-present)"
+        ],
+        [
+          "Anders Bj\u00f6rler",
+          "Guitars (1990-1996, 2007-2008, 2010-2017, 2022-present)"
+        ],
+        [
+          "Martin Larsson",
+          "Guitars (1993-1996, 2007-2008, 2010-present)"
+        ],
+        [
+          "Bj\u00f6rn Mankner",
+          "Bass (1990)"
+        ],
+        [
+          "Alf Svensson",
+          "Guitars (1990-1993)"
+        ],
+        [
+          "Tomas Lindberg",
+          "Vocals (1990-1996, 2007-2008, 2010-2025)"
+        ],
+        [
+          "Cliff Lundberg",
+          "Bass (1992)"
+        ],
+        [
+          "Jonas St\u00e5lhammar",
+          "Guitars (2017-2022)"
+        ],
+        [
+          "Jesper Jarold",
+          "Violin (1991)"
+        ],
+        [
+          "Tony Andersson",
+          "Bass (1992)"
+        ],
+        [
+          "Ola Englund",
+          "Bass (2019)"
+        ],
+        [
+          "Dirk Verbeuren",
+          "Drums (2019)"
+        ],
+        [
+          "Patrik Jensen",
+          "Guitars (2022)"
+        ],
+        [
+          "Daniel Mart\u00ednez",
+          "Guitars (2022)"
+        ]
+      ]
+    },
+    "albums": [
+      [
+        "/albums/At_the_Gates/Gardens_of_Grief/300",
+        "Gardens of Grief",
+        "Demo",
+        "1991",
+        "6 (87%)"
+      ],
+      [
+        "/albums/At_the_Gates/The_Red_in_the_Sky_Is_Ours/450773",
+        "The Red in the Sky Is Ours",
+        "Full-length",
+        "1992",
+        "20 (91%)"
+      ],
+      [
+        "/albums/At_the_Gates/With_Fear_I_Kiss_the_Burning_Darkness/428623",
+        "With Fear I Kiss the Burning Darkness",
+        "Full-length",
+        "1993",
+        "13 (81%)"
+      ],
+      [
+        "/albums/At_the_Gates/Terminal_Spirit_Disease/299",
+        "Terminal Spirit Disease",
+        "Full-length",
+        "1994",
+        "13 (77%)"
+      ],
+      [
+        "/albums/At_the_Gates/The_Carnival_Bizarre_-_Slaughter_of_the_Soul/956507",
+        "The Carnival Bizarre / Slaughter of the Soul",
+        "Split",
+        "1995",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Slaughter_of_the_Soul/298",
+        "Slaughter of the Soul",
+        "Full-length",
+        "1995",
+        "34 (74%)"
+      ],
+      [
+        "/albums/At_the_Gates/Carpet_-_Gardens_of_Grief/729993",
+        "Carpet / Gardens of Grief",
+        "Split",
+        "1996",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Cursed_to_Tour/38812",
+        "Cursed to Tour",
+        "Split",
+        "1996",
+        "1 (50%)"
+      ],
+      [
+        "/albums/At_the_Gates/Gardens_of_Grief_-_In_the_Embrace_of_Evil/180171",
+        "Gardens of Grief / In the Embrace of Evil",
+        "Split",
+        "2001",
+        "2 (89%)"
+      ],
+      [
+        "/albums/At_the_Gates/Suicidal_Final_Art/6233",
+        "Suicidal Final Art",
+        "Compilation",
+        "2001",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Flames_of_the_End/260198",
+        "The Flames of the End",
+        "Video",
+        "2010",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Purgatory_Unleashed_-_Live_at_Wacken/264840",
+        "Purgatory Unleashed - Live at Wacken",
+        "Live album",
+        "2010",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Ultimate_Collector%27s_Box_Set/264841",
+        "Ultimate Collector's Box Set",
+        "Boxed set",
+        "2010",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Live_in_Krakow/325550",
+        "Live in Krakow",
+        "Live album",
+        "2010",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Maximum_Metal/466230",
+        "Maximum Metal",
+        "Split video",
+        "2011",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/At_the_Gates_-_Decapitated/405302",
+        "At the Gates / Decapitated",
+        "Split",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/At_War_with_Reality/676886",
+        "At War with Reality",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Death_and_the_Labyrinth/676883",
+        "Death and the Labyrinth",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/At_War_with_Reality/463925",
+        "At War with Reality",
+        "Full-length",
+        "2014",
+        "12 (75%)"
+      ],
+      [
+        "/albums/At_the_Gates/We_Are_Connected_-_Language_of_the_Dead/495342",
+        "We Are Connected / Language of the Dead",
+        "Split",
+        "2015",
+        "1 (50%)"
+      ],
+      [
+        "/albums/At_the_Gates/To_Drink_from_the_Night_Itself/704101",
+        "To Drink from the Night Itself",
+        "Single",
+        "2018",
+        "1 (80%)"
+      ],
+      [
+        "/albums/At_the_Gates/A_Stare_Bound_in_Stone/731389",
+        "A Stare Bound in Stone",
+        "Single",
+        "2018",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Raped_by_the_Light_of_Christ_%282018%29/700106",
+        "Raped by the Light of Christ (2018)",
+        "Single",
+        "2018",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Daggers_of_Black_Haze/731388",
+        "Daggers of Black Haze",
+        "Single",
+        "2018",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/To_Drink_from_the_Night_Itself/699584",
+        "To Drink from the Night Itself",
+        "Full-length",
+        "2018",
+        "10 (65%)"
+      ],
+      [
+        "/albums/At_the_Gates/With_the_Pantheons_Blind/748438",
+        "With the Pantheons Blind",
+        "EP",
+        "2019",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Mirror_Black/748446",
+        "The Mirror Black",
+        "EP",
+        "2019",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/Spectre_of_Extinction/943994",
+        "Spectre of Extinction",
+        "Single",
+        "2021",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Paradox/951255",
+        "The Paradox",
+        "Single",
+        "2021",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Fall_into_Time/955993",
+        "The Fall into Time",
+        "Single",
+        "2021",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Nightmare_of_Being/936985",
+        "The Nightmare of Being",
+        "Full-length",
+        "2021",
+        "8 (77%)"
+      ],
+      [
+        "/albums/At_the_Gates/The_Fever_Mask/1411429",
+        "The Fever Mask",
+        "Single",
+        "2026",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Dissonant_Void/1426698",
+        "The Dissonant Void",
+        "Single",
+        "2026",
+        ""
+      ],
+      [
+        "/albums/At_the_Gates/The_Ghost_of_a_Future_Dead/1412071",
+        "The Ghost of a Future Dead",
+        "Full-length",
+        "2026",
+        "5 (88%)"
+      ],
+      [
+        "/albums/At_the_Gates/At_the_Gates_-_Sacrifice/1491310",
+        "At the Gates / Sacrifice",
+        "Split",
+        "2026",
+        ""
+      ]
+    ]
+  },
+  "/albums/At_the_Gates/The_Red_in_the_Sky_Is_Ours/450773": {
+    "name": "The Red in the Sky Is Ours",
+    "photo": "https://www.metal-archives.com/images/1/4/6/146.jpg?3610",
+    "facts": {
+      "Type": "Full-length",
+      "Release date": "July 27th, 1992",
+      "Catalog ID": "DEAF 10",
+      "Label": "Deaf Records",
+      "Format": "12\" vinyl (33\u2153 RPM)",
+      "Reviews": "20 reviews (avg. 91%)"
+    },
+    "band": "At the Gates",
+    "back": "/bands/At_the_Gates/43",
+    "tracks": [
+      [
+        "1.",
+        "The Red in the Sky Is Ours / The Season to Come",
+        "04:41"
+      ],
+      [
+        "2.",
+        "Kingdom Gone",
+        "04:40"
+      ],
+      [
+        "3.",
+        "Through Gardens of Grief",
+        "04:03"
+      ],
+      [
+        "4.",
+        "Within",
+        "06:54"
+      ],
+      [
+        "5.",
+        "Windows",
+        "03:53"
+      ],
+      [
+        "6.",
+        "Claws of Laughter Dead",
+        "04:03"
+      ],
+      [
+        "7.",
+        "Neverwhere",
+        "05:41"
+      ],
+      [
+        "8.",
+        "The Scar",
+        "02:01"
+      ],
+      [
+        "9.",
+        "Night Comes, Blood Black",
+        "05:16"
+      ]
+    ],
+    "lineup": [
+      [
+        "Anders Bj\u00f6rler",
+        "Guitars, Songwriting (tracks 1, 2, 4-6, 8-10)"
+      ],
+      [
+        "Jonas Bj\u00f6rler",
+        "Bass"
+      ],
+      [
+        "Adrian Erlandsson",
+        "Drums"
+      ],
+      [
+        "Alf Svensson",
+        "Guitars,, Songwriting (tracks 2-4, 7, 9, 10), Lyrics (tracks 3, 7)"
+      ],
+      [
+        "Tomas Lindberg (R.I.P. 2025)",
+        "Vocals, Lyrics (tracks 1, 2, 4-6, 8-10)"
+      ]
+    ]
+  },
+  "/bands/In_Flames/11": {
+    "name": "In Flames",
+    "photo": "https://www.metal-archives.com/images/1/1/11_photo.jpeg?5650",
+    "facts": {
+      "Country of origin": "Sweden",
+      "Location": "Gothenburg, V\u00e4stra G\u00f6taland (early); Gothenburg, Sweden / Los Angeles, United States (later)",
+      "Status": "Active",
+      "Formed in": "1990",
+      "Genre": "Melodic Death Metal (early); Melodic Groove Metal/Metalcore/Alternative Rock (later)",
+      "Themes": "Dystopia, Astronomy, Dark fantasy (early); Inner struggles, Angst (later)",
+      "Current label": "Nuclear Blast Records",
+      "Years active": "1990-present"
+    },
+    "members": {
+      "current": [
+        [
+          "Bj\u00f6rn Gelotte",
+          "Drums (1995-1998), Guitars (1995-present)"
+        ],
+        [
+          "Anders Frid\u00e9n",
+          "Vocals (1995-present)"
+        ],
+        [
+          "Chris Broderick",
+          "Guitars (2019-present)"
+        ],
+        [
+          "Liam Wilson",
+          "Bass (2023-present)"
+        ],
+        [
+          "Jon Rice",
+          "Drums (2026-present)"
+        ]
+      ],
+      "past": [
+        [
+          "Johan Larsson",
+          "Bass (1990-1997)"
+        ],
+        [
+          "Jesper Str\u00f6mblad",
+          "Drums (1990-1993), Guitars (1990-2010)"
+        ],
+        [
+          "Anders Iwers",
+          "Guitars (1990-1992)"
+        ],
+        [
+          "Karl N\u00e4slund (R.I.P. 2024)",
+          "Guitars (1993)"
+        ],
+        [
+          "Glenn Ljungstr\u00f6m",
+          "Guitars (1993-1997)"
+        ],
+        [
+          "Peter Iwers",
+          "Bass (1997-2016)"
+        ],
+        [
+          "Niclas Engelin",
+          "Guitars (1997-1998, 2011-2019)"
+        ],
+        [
+          "Daniel Svensson",
+          "Drums (1998-2015)"
+        ],
+        [
+          "Joe Rickard",
+          "Drums (2016-2018)"
+        ],
+        [
+          "Bryce Paul",
+          "Bass, Vocals (backing) (2017-2023)"
+        ],
+        [
+          "Tanner Wayne",
+          "Drums (2018-2025)"
+        ]
+      ],
+      "live": [
+        [
+          "Niels Nielsen",
+          "Keyboards (2017-2023, 2024-present)"
+        ],
+        [
+          "Daniel Erlandsson",
+          "Drums (1994)"
+        ],
+        [
+          "Mikael Stanne",
+          "Vocals (1994)"
+        ],
+        [
+          "Dick L\u00f6vgren",
+          "Bass (2000)"
+        ],
+        [
+          "Tobias Kellgren",
+          "Drums (2005)"
+        ],
+        [
+          "Niclas Engelin",
+          "Guitars (2006-2007, 2009, 2010-2011)"
+        ],
+        [
+          "Henrik Danhage",
+          "Guitars (2006-2007)"
+        ],
+        [
+          "Jonas Ekdahl",
+          "Drums (2011)"
+        ],
+        [
+          "Aaron \"Bubble\" Patrick",
+          "Bass (2012)"
+        ],
+        [
+          "Carl Parnell",
+          "Bass (2012)"
+        ],
+        [
+          "Patrik Jensen",
+          "Guitars (2013)"
+        ],
+        [
+          "H\u00e5kan Skoger",
+          "Bass (2017)"
+        ],
+        [
+          "Bryce Paul",
+          "Bass (2017, 2024)"
+        ],
+        [
+          "Chris Broderick",
+          "Guitars (2019)"
+        ],
+        [
+          "Liam Wilson",
+          "Bass (2023)"
+        ],
+        [
+          "Jon Rice",
+          "Drums (2025-2026)"
+        ]
+      ],
+      "all": [
+        [
+          "Bj\u00f6rn Gelotte",
+          "Drums (1995-1998), Guitars (1995-present)"
+        ],
+        [
+          "Anders Frid\u00e9n",
+          "Vocals (1995-present)"
+        ],
+        [
+          "Chris Broderick",
+          "Guitars (2019-present)"
+        ],
+        [
+          "Liam Wilson",
+          "Bass (2023-present)"
+        ],
+        [
+          "Jon Rice",
+          "Drums (2026-present)"
+        ],
+        [
+          "Johan Larsson",
+          "Bass (1990-1997)"
+        ],
+        [
+          "Jesper Str\u00f6mblad",
+          "Drums (1990-1993), Guitars (1990-2010)"
+        ],
+        [
+          "Anders Iwers",
+          "Guitars (1990-1992)"
+        ],
+        [
+          "Karl N\u00e4slund (R.I.P. 2024)",
+          "Guitars (1993)"
+        ],
+        [
+          "Glenn Ljungstr\u00f6m",
+          "Guitars (1993-1997)"
+        ],
+        [
+          "Peter Iwers",
+          "Bass (1997-2016)"
+        ],
+        [
+          "Niclas Engelin",
+          "Guitars (1997-1998, 2011-2019)"
+        ],
+        [
+          "Daniel Svensson",
+          "Drums (1998-2015)"
+        ],
+        [
+          "Joe Rickard",
+          "Drums (2016-2018)"
+        ],
+        [
+          "Bryce Paul",
+          "Bass, Vocals (backing) (2017-2023)"
+        ],
+        [
+          "Tanner Wayne",
+          "Drums (2018-2025)"
+        ],
+        [
+          "Niels Nielsen",
+          "Keyboards (2017-2023, 2024-present)"
+        ],
+        [
+          "Daniel Erlandsson",
+          "Drums (1994)"
+        ],
+        [
+          "Mikael Stanne",
+          "Vocals (1994)"
+        ],
+        [
+          "Dick L\u00f6vgren",
+          "Bass (2000)"
+        ],
+        [
+          "Tobias Kellgren",
+          "Drums (2005)"
+        ],
+        [
+          "Niclas Engelin",
+          "Guitars (2006-2007, 2009, 2010-2011)"
+        ],
+        [
+          "Henrik Danhage",
+          "Guitars (2006-2007)"
+        ],
+        [
+          "Jonas Ekdahl",
+          "Drums (2011)"
+        ],
+        [
+          "Aaron \"Bubble\" Patrick",
+          "Bass (2012)"
+        ],
+        [
+          "Carl Parnell",
+          "Bass (2012)"
+        ],
+        [
+          "Patrik Jensen",
+          "Guitars (2013)"
+        ],
+        [
+          "H\u00e5kan Skoger",
+          "Bass (2017)"
+        ],
+        [
+          "Bryce Paul",
+          "Bass (2017, 2024)"
+        ],
+        [
+          "Chris Broderick",
+          "Guitars (2019)"
+        ],
+        [
+          "Liam Wilson",
+          "Bass (2023)"
+        ],
+        [
+          "Jon Rice",
+          "Drums (2025-2026)"
+        ]
+      ]
+    },
+    "albums": [
+      [
+        "/albums/In_Flames/Demo_%2793/20941",
+        "Demo '93",
+        "Demo",
+        "1993",
+        "3 (92%)"
+      ],
+      [
+        "/albums/In_Flames/Lunar_Strain/320",
+        "Lunar Strain",
+        "Full-length",
+        "1994",
+        "15 (82%)"
+      ],
+      [
+        "/albums/In_Flames/Subterranean/319",
+        "Subterranean",
+        "EP",
+        "1995",
+        "9 (91%)"
+      ],
+      [
+        "/albums/In_Flames/The_Jester_Race/187",
+        "The Jester Race",
+        "Full-length",
+        "1996",
+        "26 (81%)"
+      ],
+      [
+        "/albums/In_Flames/My_Kantele_-_Black-Ash_Inheritance/731319",
+        "My Kantele / Black-Ash Inheritance",
+        "Split",
+        "1997",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Live_%26_Plugged/66315",
+        "Live & Plugged",
+        "Split video",
+        "1997",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Black-Ash_Inheritance/318",
+        "Black-Ash Inheritance",
+        "EP",
+        "1997",
+        "5 (82%)"
+      ],
+      [
+        "/albums/In_Flames/Whoracle/188",
+        "Whoracle",
+        "Full-length",
+        "1997",
+        "15 (69%)"
+      ],
+      [
+        "/albums/In_Flames/Whoracle_-_The_Jester_Race/516412",
+        "Whoracle / The Jester Race",
+        "Compilation",
+        "1997",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Colony/161",
+        "Colony",
+        "Full-length",
+        "1999",
+        "14 (77%)"
+      ],
+      [
+        "/albums/In_Flames/Bullet_Ride/261142",
+        "Bullet Ride",
+        "Single",
+        "2000",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Clayman/317",
+        "Clayman",
+        "Full-length",
+        "2000",
+        "21 (75%)"
+      ],
+      [
+        "/albums/In_Flames/The_Tokyo_Showdown_-_Live_in_Japan_2000/316",
+        "The Tokyo Showdown - Live in Japan 2000",
+        "Live album",
+        "2001",
+        "6 (66%)"
+      ],
+      [
+        "/albums/In_Flames/Nothing_-_Reroute_to_Remain/527214",
+        "Nothing / Reroute to Remain",
+        "Split",
+        "2002",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Reroute_to_Remain/1362",
+        "Reroute to Remain",
+        "Full-length",
+        "2002",
+        "16 (56%)"
+      ],
+      [
+        "/albums/In_Flames/Cloud_Connected/12614",
+        "Cloud Connected",
+        "Single",
+        "2002",
+        "3 (12%)"
+      ],
+      [
+        "/albums/In_Flames/Figure_Number_Five/857741",
+        "Figure Number Five",
+        "Split",
+        "2003",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Trigger/19318",
+        "Trigger",
+        "EP",
+        "2003",
+        "5 (44%)"
+      ],
+      [
+        "/albums/In_Flames/Soundtrack_to_Your_Escape/1222032",
+        "Soundtrack to Your Escape",
+        "Split",
+        "2004",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_Quiet_Place/37384",
+        "The Quiet Place",
+        "Single",
+        "2004",
+        "5 (15%)"
+      ],
+      [
+        "/albums/In_Flames/Soundtrack_to_Your_Escape/33188",
+        "Soundtrack to Your Escape",
+        "Full-length",
+        "2004",
+        "20 (46%)"
+      ],
+      [
+        "/albums/In_Flames/Used_%26_Abused_-_In_Live_We_Trust/515559",
+        "Used & Abused - In Live We Trust",
+        "Live album",
+        "2005",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Used_%26_Abused_-_In_Live_We_Trust/83178",
+        "Used & Abused - In Live We Trust",
+        "Video",
+        "2005",
+        "3 (76%)"
+      ],
+      [
+        "/albums/In_Flames/Sounds_of_the_Underground_Tour_2006%3A_Live_%26_Rare/864572",
+        "Sounds of the Underground Tour 2006: Live & Rare",
+        "Split",
+        "2006",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Valentine%27s_Day_Massacre/1218631",
+        "Valentine's Day Massacre",
+        "Split",
+        "2006",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_Unholy_Alliance/864629",
+        "The Unholy Alliance",
+        "Split video",
+        "2006",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Come_Clarity/89210",
+        "Come Clarity",
+        "Full-length",
+        "2006",
+        "20 (70%)"
+      ],
+      [
+        "/albums/In_Flames/Come_Clarity_-_EP/137969",
+        "Come Clarity - EP",
+        "EP",
+        "2006",
+        "2 (74%)"
+      ],
+      [
+        "/albums/In_Flames/Alias/731333",
+        "Alias",
+        "Single",
+        "2008",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Metal_Assault_2008_Vol._2/1201852",
+        "Metal Assault 2008 Vol. 2",
+        "Split video",
+        "2008",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_Mirror%27s_Truth/183499",
+        "The Mirror's Truth",
+        "EP",
+        "2008",
+        "7 (55%)"
+      ],
+      [
+        "/albums/In_Flames/A_Sense_of_Purpose/183368",
+        "A Sense of Purpose",
+        "Full-length",
+        "2008",
+        "25 (69%)"
+      ],
+      [
+        "/albums/In_Flames/Delight_and_Angers/234819",
+        "Delight and Angers",
+        "Single",
+        "2009",
+        "3 (18%)"
+      ],
+      [
+        "/albums/In_Flames/Deliver_Us/515814",
+        "Deliver Us",
+        "Single",
+        "2011",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Sounds_of_a_Playground_Fading/303722",
+        "Sounds of a Playground Fading",
+        "Full-length",
+        "2011",
+        "12 (55%)"
+      ],
+      [
+        "/albums/In_Flames/8_Songs/309098",
+        "8 Songs",
+        "Compilation",
+        "2011",
+        "1 (80%)"
+      ],
+      [
+        "/albums/In_Flames/Where_the_Dead_Ships_Dwell/320357",
+        "Where the Dead Ships Dwell",
+        "Single",
+        "2011",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Through_Oblivion/731336",
+        "Through Oblivion",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Rusted_Nail/409172",
+        "Rusted Nail",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Everything%27s_Gone/482596",
+        "Everything's Gone",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Siren_Charms/409154",
+        "Siren Charms",
+        "Full-length",
+        "2014",
+        "16 (42%)"
+      ],
+      [
+        "/albums/In_Flames/Paralyzed/731341",
+        "Paralyzed",
+        "Single",
+        "2015",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_End/600562",
+        "The End",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_Truth/600931",
+        "The Truth",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Sounds_from_the_Heart_of_Gothenburg/595162",
+        "Sounds from the Heart of Gothenburg",
+        "Live album",
+        "2016",
+        "1 (80%)"
+      ],
+      [
+        "/albums/In_Flames/Sounds_from_the_Heart_of_Gothenburg/600635",
+        "Sounds from the Heart of Gothenburg",
+        "Video",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/In_Flames/The_End_-_The_Truth/711683",
+        "The End / The Truth",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Battles/605983",
+        "Battles",
+        "Full-length",
+        "2016",
+        "10 (25%)"
+      ],
+      [
+        "/albums/In_Flames/1993-2011/611780",
+        "1993-2011",
+        "Boxed set",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Down%2C_Wicked_%26_No_Good/681877",
+        "Down, Wicked & No Good",
+        "EP",
+        "2017",
+        "2 (71%)"
+      ],
+      [
+        "/albums/In_Flames/%28This_Is_Our%29_House/751115",
+        "(This Is Our) House",
+        "Single",
+        "2018",
+        "2 (1%)"
+      ],
+      [
+        "/albums/In_Flames/I_Am_Above/748142",
+        "I Am Above",
+        "Single",
+        "2018",
+        ""
+      ],
+      [
+        "/albums/In_Flames/I%2C_the_Mask/749448",
+        "I, the Mask",
+        "Full-length",
+        "2019",
+        "8 (48%)"
+      ],
+      [
+        "/albums/In_Flames/Clayman/854300",
+        "Clayman",
+        "Single",
+        "2020",
+        "4 (20%)"
+      ],
+      [
+        "/albums/In_Flames/Early_Years_Boxset/855111",
+        "Early Years Boxset",
+        "Boxed set",
+        "2020",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Maximum_Metal_Vol._258/1197136",
+        "Maximum Metal Vol. 258",
+        "Split",
+        "2020",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Clayman_2020/866398",
+        "Clayman 2020",
+        "EP",
+        "2020",
+        "5 (30%)"
+      ],
+      [
+        "/albums/In_Flames/State_of_Slow_Decay/1047711",
+        "State of Slow Decay",
+        "Single",
+        "2022",
+        "4 (54%)"
+      ],
+      [
+        "/albums/In_Flames/The_Great_Deceiver/1060880",
+        "The Great Deceiver",
+        "Single",
+        "2022",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Foregone_Pt._1/1074114",
+        "Foregone Pt. 1",
+        "Single",
+        "2022",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Hell_Is_Overcrowded_and_Heaven%27s_Full_of_Sinners/1103316",
+        "Hell Is Overcrowded and Heaven's Full of Sinners",
+        "EP",
+        "2023",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Meet_Your_Maker/1107274",
+        "Meet Your Maker",
+        "Single",
+        "2023",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Foregone/1078205",
+        "Foregone",
+        "Full-length",
+        "2023",
+        "16 (58%)"
+      ],
+      [
+        "/albums/In_Flames/These_Scars_Won%27t_Define_Us/1290500",
+        "These Scars Won't Define Us",
+        "Collaboration",
+        "2024",
+        ""
+      ],
+      [
+        "/albums/In_Flames/Breathing_Fire/1396105",
+        "Breathing Fire",
+        "Live album",
+        "2025",
+        ""
+      ]
+    ]
+  },
+  "/bands/Dark_Tranquillity/8": {
+    "name": "Dark Tranquillity",
+    "photo": "https://www.metal-archives.com/images/8/8_photo.jpg?4132",
+    "facts": {
+      "Country of origin": "Sweden",
+      "Location": "Gothenburg, V\u00e4stra G\u00f6taland",
+      "Status": "Active",
+      "Formed in": "1991",
+      "Genre": "Melodic Death Metal",
+      "Themes": "Death, Memories, Despair, Chaos theory",
+      "Current label": "Century Media Records",
+      "Years active": "1989-1991 (as Septic Broiler ), 1991-present"
+    },
+    "members": {
+      "current": [
+        [
+          "Mikael Stanne",
+          "Guitars (rhythm) (1991-1993), Vocals (1993-present)"
+        ],
+        [
+          "Martin Br\u00e4ndstr\u00f6m",
+          "Keyboards, Programming, Electronics (1999-present)"
+        ],
+        [
+          "Johan Reinholdz",
+          "Guitars (2020-present)"
+        ],
+        [
+          "Christian Jansson",
+          "Bass (2022-present)"
+        ],
+        [
+          "Joakim Strandberg-Nilsson",
+          "Drums (2022-present)"
+        ],
+        [
+          "Peter Lyse Karmark",
+          "Guitars (rhythm) (2024-present)"
+        ]
+      ],
+      "past": [
+        [
+          "Martin Henriksson",
+          "Bass (1991-1999, 2013-2015), Guitars (rhythm) (1999-2016)"
+        ],
+        [
+          "Anders Jivarp",
+          "Drums (1991-2021)"
+        ],
+        [
+          "Niklas Sundin",
+          "Guitars (lead) (1991-2020)"
+        ],
+        [
+          "Anders Frid\u00e9n",
+          "Vocals (1991-1993)"
+        ],
+        [
+          "Fredrik Johansson (R.I.P. 2022)",
+          "Guitars (rhythm) (1993-1999)"
+        ],
+        [
+          "Michael Nicklasson",
+          "Bass (1999-2008)"
+        ],
+        [
+          "Daniel Antonsson",
+          "Bass (2008-2013)"
+        ],
+        [
+          "Anders Iwers",
+          "Bass (2016-2021)"
+        ],
+        [
+          "Christopher Amott",
+          "Guitars (lead) (2020-2023)"
+        ]
+      ],
+      "live": [
+        [
+          "Jonathan Thorpenberg",
+          "Guitars (lead) (2024), Bass (2025, 2026-present)"
+        ],
+        [
+          "Robin Engstr\u00f6m",
+          "Drums (2001)"
+        ],
+        [
+          "Anders Iwers",
+          "Bass (2015-2016)"
+        ],
+        [
+          "Erik Jacobson",
+          "Guitars (2015-2016)"
+        ],
+        [
+          "Jens Flor\u00e9n",
+          "Guitars (rhythm) (2016)"
+        ],
+        [
+          "Sebastian Myr\u00e9n",
+          "Guitars (rhythm) (2016-2017)"
+        ],
+        [
+          "Christopher Amott",
+          "Guitars (lead) (2017-2020)"
+        ],
+        [
+          "Johan Reinholdz",
+          "Guitars (rhythm) (2017-2020)"
+        ],
+        [
+          "Christian Jansson",
+          "Bass (2021-2022)"
+        ],
+        [
+          "Joakim Strandberg-Nilsson",
+          "Drums (2021-2022)"
+        ],
+        [
+          "Mike Bear",
+          "Bass (2022, 2026)"
+        ],
+        [
+          "Joey Concepcion",
+          "Guitars (lead) (2022, 2023)"
+        ],
+        [
+          "Peter Lyse Karmark",
+          "Guitars (rhythm) (2024)"
+        ]
+      ],
+      "all": [
+        [
+          "Mikael Stanne",
+          "Guitars (rhythm) (1991-1993), Vocals (1993-present)"
+        ],
+        [
+          "Martin Br\u00e4ndstr\u00f6m",
+          "Keyboards, Programming, Electronics (1999-present)"
+        ],
+        [
+          "Johan Reinholdz",
+          "Guitars (2020-present)"
+        ],
+        [
+          "Christian Jansson",
+          "Bass (2022-present)"
+        ],
+        [
+          "Joakim Strandberg-Nilsson",
+          "Drums (2022-present)"
+        ],
+        [
+          "Peter Lyse Karmark",
+          "Guitars (rhythm) (2024-present)"
+        ],
+        [
+          "Martin Henriksson",
+          "Bass (1991-1999, 2013-2015), Guitars (rhythm) (1999-2016)"
+        ],
+        [
+          "Anders Jivarp",
+          "Drums (1991-2021)"
+        ],
+        [
+          "Niklas Sundin",
+          "Guitars (lead) (1991-2020)"
+        ],
+        [
+          "Anders Frid\u00e9n",
+          "Vocals (1991-1993)"
+        ],
+        [
+          "Fredrik Johansson (R.I.P. 2022)",
+          "Guitars (rhythm) (1993-1999)"
+        ],
+        [
+          "Michael Nicklasson",
+          "Bass (1999-2008)"
+        ],
+        [
+          "Daniel Antonsson",
+          "Bass (2008-2013)"
+        ],
+        [
+          "Anders Iwers",
+          "Bass (2016-2021)"
+        ],
+        [
+          "Christopher Amott",
+          "Guitars (lead) (2020-2023)"
+        ],
+        [
+          "Jonathan Thorpenberg",
+          "Guitars (lead) (2024), Bass (2025, 2026-present)"
+        ],
+        [
+          "Robin Engstr\u00f6m",
+          "Drums (2001)"
+        ],
+        [
+          "Anders Iwers",
+          "Bass (2015-2016)"
+        ],
+        [
+          "Erik Jacobson",
+          "Guitars (2015-2016)"
+        ],
+        [
+          "Jens Flor\u00e9n",
+          "Guitars (rhythm) (2016)"
+        ],
+        [
+          "Sebastian Myr\u00e9n",
+          "Guitars (rhythm) (2016-2017)"
+        ],
+        [
+          "Christopher Amott",
+          "Guitars (lead) (2017-2020)"
+        ],
+        [
+          "Johan Reinholdz",
+          "Guitars (rhythm) (2017-2020)"
+        ],
+        [
+          "Christian Jansson",
+          "Bass (2021-2022)"
+        ],
+        [
+          "Joakim Strandberg-Nilsson",
+          "Drums (2021-2022)"
+        ],
+        [
+          "Mike Bear",
+          "Bass (2022, 2026)"
+        ],
+        [
+          "Joey Concepcion",
+          "Guitars (lead) (2022, 2023)"
+        ],
+        [
+          "Peter Lyse Karmark",
+          "Guitars (rhythm) (2024)"
+        ]
+      ]
+    },
+    "albums": [
+      [
+        "/albums/Dark_Tranquillity/Trail_of_Life_Decayed/4019",
+        "Trail of Life Decayed",
+        "Demo",
+        "1991",
+        "2 (79%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/A_Moonclad_Reflection/4020",
+        "A Moonclad Reflection",
+        "EP",
+        "1992",
+        "4 (70%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Promotape_1992/740198",
+        "Promotape 1992",
+        "Compilation",
+        "1992",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Tranquillity/85141",
+        "Tranquillity",
+        "Compilation",
+        "1993",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Skydancer/4016",
+        "Skydancer",
+        "Full-length",
+        "1993",
+        "8 (81%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Promo_%2794/305295",
+        "Promo '94",
+        "Demo",
+        "1994",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Of_Chaos_and_Eternal_Night/4017",
+        "Of Chaos and Eternal Night",
+        "EP",
+        "1995",
+        "3 (84%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Gallery/22",
+        "The Gallery",
+        "Full-length",
+        "1995",
+        "15 (72%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Enter_Suicidal_Angels/4018",
+        "Enter Suicidal Angels",
+        "EP",
+        "1996",
+        "2 (70%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Zodijackyl_Light/69338",
+        "Zodijackyl Light",
+        "Video",
+        "1997",
+        "1 (80%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Mind%27s_I/25",
+        "The Mind's I",
+        "Full-length",
+        "1997",
+        "5 (77%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_World_Domination_Live/738362",
+        "The World Domination Live",
+        "Split",
+        "1998",
+        "1 (70%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Official_Demo_Series_Vol._1/103804",
+        "The Official Demo Series Vol. 1",
+        "Split",
+        "1999",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Projector/425004",
+        "Projector",
+        "Full-length",
+        "1999",
+        "12 (81%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Shattering_the_Barriers/875075",
+        "Shattering the Barriers",
+        "Split",
+        "2000",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Haven/23",
+        "Haven",
+        "Full-length",
+        "2000",
+        "10 (67%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Damage_Done/1264",
+        "Damage Done",
+        "Full-length",
+        "2002",
+        "14 (85%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Live_Damage/32393",
+        "Live Damage",
+        "Video",
+        "2003",
+        "3 (72%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Exposures_-_In_Retrospect_and_Denial/39754",
+        "Exposures - In Retrospect and Denial",
+        "Compilation",
+        "2004",
+        "3 (86%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Lost_to_Apathy/57853",
+        "Lost to Apathy",
+        "EP",
+        "2004",
+        "1 (71%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Character/63608",
+        "Character",
+        "Full-length",
+        "2005",
+        "18 (83%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Eastpak_Antidote_Tour/857566",
+        "Eastpak Antidote Tour",
+        "Split",
+        "2007",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/In_Requiem_-_Fiction/408570",
+        "In Requiem / Fiction",
+        "Split",
+        "2007",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Focus_Shift/150223",
+        "Focus Shift",
+        "Single",
+        "2007",
+        "1 (78%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Fiction/143716",
+        "Fiction",
+        "Full-length",
+        "2007",
+        "19 (83%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Where_Death_Is_Most_Alive_Tour_2008/832981",
+        "Where Death Is Most Alive Tour 2008",
+        "Split",
+        "2008",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Manifesto_of_Dark_Tranquillity/236216",
+        "Manifesto of Dark Tranquillity",
+        "Compilation",
+        "2009",
+        "1 (55%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Yesterworlds/234944",
+        "Yesterworlds",
+        "Compilation",
+        "2009",
+        "2 (77%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Where_Death_Is_Most_Alive/250585",
+        "Where Death Is Most Alive",
+        "Live album",
+        "2009",
+        "1 (100%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Where_Death_Is_Most_Alive/253759",
+        "Where Death Is Most Alive",
+        "Video",
+        "2009",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Dying_Fragments/251270",
+        "The Dying Fragments",
+        "Compilation",
+        "2009",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/We_Are_the_Void/258632",
+        "We Are the Void",
+        "Full-length",
+        "2010",
+        "11 (70%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Zero_Distance/335442",
+        "Zero Distance",
+        "EP",
+        "2012",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Dissecting_Songs/1158773",
+        "Dissecting Songs",
+        "Split",
+        "2013",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Construct/371478",
+        "Construct",
+        "Full-length",
+        "2013",
+        "12 (66%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Sorrow%27s_Architect/378231",
+        "Sorrow's Architect",
+        "Single",
+        "2013",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/A_Memory_Construct/399645",
+        "A Memory Construct",
+        "Single",
+        "2014",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Pitiless/605940",
+        "The Pitiless",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Atoma/612087",
+        "Atoma",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Forward_Momentum/611815",
+        "Forward Momentum",
+        "Single",
+        "2016",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Atoma/600746",
+        "Atoma",
+        "Full-length",
+        "2016",
+        "6 (67%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Absolute/635662",
+        "The Absolute",
+        "Single",
+        "2017",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Phantom_Days/1221693",
+        "Phantom Days",
+        "Single",
+        "2020",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Identical_to_None/1221694",
+        "Identical to None",
+        "Single",
+        "2020",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Dark_Unbroken/1221695",
+        "The Dark Unbroken",
+        "Single",
+        "2020",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Moment/878954",
+        "Moment",
+        "Full-length",
+        "2020",
+        "8 (64%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/The_Last_Imagination/1217139",
+        "The Last Imagination",
+        "Single",
+        "2024",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Unforgivable/1236402",
+        "Unforgivable",
+        "Single",
+        "2024",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Where_Death_Is_Most_Alive_-_Exclusive_Tour_EP/1462866",
+        "Where Death Is Most Alive - Exclusive Tour EP",
+        "EP",
+        "2024",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Not_Nothing/1249963",
+        "Not Nothing",
+        "Single",
+        "2024",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/Endtime_Signals/1249259",
+        "Endtime Signals",
+        "Full-length",
+        "2024",
+        "6 (79%)"
+      ],
+      [
+        "/albums/Dark_Tranquillity/Live_Damage/1458192",
+        "Live Damage",
+        "Live album",
+        "2025",
+        ""
+      ],
+      [
+        "/albums/Dark_Tranquillity/1991_-_2025/1376718",
+        "1991 - 2025",
+        "Boxed set",
+        "2025",
+        ""
+      ]
+    ]
+  }
+}

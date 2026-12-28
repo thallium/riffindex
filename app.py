@@ -4,7 +4,7 @@ import re
 import requests
 from flask import Flask, jsonify, request
 
-from server import details, search
+from server import ArchiveHTTPError, details, search
 
 app = Flask(__name__, static_folder="public", static_url_path="/public")
 PAGE = re.compile(r'/(bands/[^/?#]+|albums/[^/?#]+/[^/?#]+)/[0-9]+')
@@ -13,6 +13,11 @@ PAGE = re.compile(r'/(bands/[^/?#]+|albums/[^/?#]+/[^/?#]+)/[0-9]+')
 @app.get("/")
 def home():
     return app.send_static_file("index.html")
+
+
+@app.get("/snapshot.json")
+def snapshot():
+    return app.send_static_file("snapshot.json")
 
 
 @app.get("/api")
@@ -26,9 +31,16 @@ def api():
             result = details(path)
         else:
             return jsonify(error="Invalid search or archive path"), 400
-    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+    except ArchiveHTTPError as error:
+        return jsonify(error=f"Metal Archives returned HTTP {error.args[0]}."), 502
+    except requests.Timeout:
+        return jsonify(error="Metal Archives timed out."), 504
+    except requests.RequestException:
+        app.logger.exception("Network failure")
+        return jsonify(error="The server could not reach Metal Archives."), 502
+    except (ValueError, KeyError, IndexError, TypeError):
         app.logger.exception("Archive lookup failed")
-        return jsonify(error="Archive unavailable"), 502
+        return jsonify(error="Unexpected data from Metal Archives."), 502
 
     response = jsonify(result)
     if not isinstance(result, dict) or result.get("albums", []) is not None:

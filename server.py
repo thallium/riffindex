@@ -4,6 +4,9 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = 'https://www.metal-archives.com'
+class ArchiveHTTPError(ValueError):
+    pass
+
 cache = {}
 lock = threading.Lock()
 
@@ -14,7 +17,7 @@ def get(path, params=None):
             return cache[key][1]
         r = requests.get(ROOT+path, params=params, timeout=15, allow_redirects=False)
         if r.is_redirect or r.status_code != 200:
-            raise ValueError(r.status_code)
+            raise ArchiveHTTPError(r.status_code)
         data = r.content.decode('utf-8','replace')
         if len(cache)>=100:
             cache.pop(next(iter(cache)))

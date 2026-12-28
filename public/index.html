@@ -17,7 +17,7 @@ nav{border-bottom:1px solid var(--line);gap:28px}nav button{padding:14px 0;borde
 <form><input aria-label="Band name" required maxlength=100 placeholder="Search bands…" type=search><button>Search</button></form><button id=theme>Light</button></header>
 <div id=note></div><main aria-live=polite></main><footer><span>Unofficial reader · Encyclopaedia Metallum</span><a id=source>Open Metal Archives ↗</a></footer>
 <script>
-const sample=null;
+let sample=null;
 const $=s=>document.querySelector(s),main=$('main'),site='https://www.metal-archives.com',home='/bands/At_the_Gates/43';
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const route=p=>esc(sample&&!sample[p]?site+p:'#'+p);
@@ -66,16 +66,27 @@ async function load(){
  main.innerHTML='<p>Loading the archive…</p>';
  try{
  let data;
- if(sample){
- $('#note').textContent='Preview · Search '+Object.values(sample).filter(d=>d.members).map(d=>d.name).join(', ')+'. Other releases open on Metal Archives.';
- data=q?Object.entries(sample).filter(([p,d])=>d.members&&d.name.toLowerCase().includes(q.toLowerCase())).map(([p,d])=>[p,d.name,d.facts.Genre,d.facts['Country of origin']]):sample[h];
+ sample=null;
+ $('#note').textContent='';
+ const res=await fetch('/api?'+new URLSearchParams(q?{q}:{p:h}));
+ if(id!==seq)return;
+ if(res.ok){
+   data=await res.json();
  }else{
- let res=await fetch('/api?'+new URLSearchParams(q?{q}:{p:h}));if(!res.ok)throw Error();data=await res.json()
+   const problem=(await res.json().catch(()=>({}))).error || 'Server error (HTTP '+res.status+').';
+   if(res.status<500)throw Error(problem);
+   const saved=await fetch('/snapshot.json').then(r=>r.json()).catch(()=>null);
+   if(id!==seq)return;
+   if(!saved)throw Error(problem);
+   data=q?Object.entries(saved).filter(([p,d])=>d.members&&d.name.toLowerCase().includes(q.toLowerCase())).map(([p,d])=>[p,d.name,d.facts.Genre,d.facts['Country of origin']]):Object.hasOwn(saved,h)?saved[h]:null;
+   if(!data||(q&&!data.length))throw Error(problem+' No saved match is available.');
+   sample=saved;
+   $('#note').textContent=problem+' Showing '+(q?'limited search results':'a saved copy')+' from Dec 27, 2026. Unsaved releases open on Metal Archives.';
  }
  if(id!==seq)return;
  if(q){document.title='Search · Riff Index';main.innerHTML='<h2>Results for “'+esc(q)+'”</h2>'+(data.map(([p,n,g,c])=>row(p,n,[g,c].join(' · '))).join('')||'<p>No matching bands. Try a shorter name.</p>')}
  else show(data)
- }catch{if(id===seq){main.innerHTML='<p>Couldn’t load this page. Try again or open the source below.</p><button>Retry</button>';main.querySelector('button').onclick=load}}
+ }catch(err){if(id===seq){main.innerHTML='<p>'+esc(err.message)+'</p><p><a class=accent href="'+esc($('#source').href)+'">Open on Metal Archives ↗</a></p><button>Retry</button>';main.querySelector('button').onclick=load}}
 }
 onhashchange=load;load()
 </script></html>
