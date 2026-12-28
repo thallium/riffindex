@@ -1,0 +1,36 @@
+"""Shared Flask entry point for Vercel and Docker."""
+import re
+
+import requests
+from flask import Flask, jsonify, request
+
+from server import details, search
+
+app = Flask(__name__, static_folder="public", static_url_path="/public")
+PAGE = re.compile(r'/(bands/[^/?#]+|albums/[^/?#]+/[^/?#]+)/[0-9]+')
+
+
+@app.get("/")
+def home():
+    return app.send_static_file("index.html")
+
+
+@app.get("/api")
+def api():
+    query = request.args.get("q", "").strip()
+    path = request.args.get("p", "")
+    try:
+        if 1 <= len(query) <= 100:
+            result = search(query)
+        elif len(path) < 800 and PAGE.fullmatch(path):
+            result = details(path)
+        else:
+            return jsonify(error="Invalid search or archive path"), 400
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+        app.logger.exception("Archive lookup failed")
+        return jsonify(error="Archive unavailable"), 502
+
+    response = jsonify(result)
+    if not isinstance(result, dict) or result.get("albums", []) is not None:
+        response.headers["Vercel-CDN-Cache-Control"] = "public, s-maxage=300"
+    return response

@@ -1,7 +1,5 @@
-import json, re, os, time, threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit, parse_qs
-from pathlib import Path
+import json, time, threading
+from urllib.parse import urlsplit
 import requests
 from bs4 import BeautifulSoup
 
@@ -70,36 +68,3 @@ def details(path):
                     for tr in doc.select('.table_lyrics tr:has(td.wrapWords)')],
             lineup=[[txt(c) for c in tr.select('td')[:2]] for tr in doc.select('#album_members_lineup tr.lineupRow')])
     return data
-
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        u=urlsplit(self.path)
-        if u.path=='/':
-            body=Path(__file__).with_name('index.html').read_bytes()
-            mime='text/html'
-        elif u.path=='/api':
-            args=parse_qs(u.query)
-            q=args.get('q',[''])[0].strip()
-            p=args.get('p',[''])[0]
-            try:
-                if 1<=len(q)<=100:
-                    result=search(q)
-                elif len(p)<800 and re.fullmatch(r'/(bands/[^/?#]+|albums/[^/?#]+/[^/?#]+)/[0-9]+',p):
-                    result=details(p)
-                else:
-                    return self.send_error(400)
-                body=json.dumps(result).encode()
-                mime='application/json'
-            except Exception as error:
-                self.log_error('%s',error)
-                return self.send_error(502)
-        else:
-            return self.send_error(404)
-        self.send_response(200)
-        self.send_header('Content-Type',mime+'; charset=utf-8')
-        self.send_header('Content-Length',str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-if __name__=='__main__':
-    ThreadingHTTPServer((os.getenv('HOST','127.0.0.1'),8080),Handler).serve_forever()
