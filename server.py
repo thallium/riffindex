@@ -119,6 +119,19 @@ def search(query):
             results.append([link(a),txt(a),txt(soup(row[1])),txt(soup(row[2]))])
     return results
 
+def band_comment(doc):
+    comment = doc.select_one('#band_comment, .band_comment')
+    if not comment:
+        return ''
+    for control in comment.select('a, button'):
+        if txt(control).lower().rstrip('.…') in ('read more', 'read less'):
+            control.decompose()
+    for br in comment.select('br'):
+        br.replace_with('\n')
+    for paragraph in comment.select('p'):
+        paragraph.insert_after('\n\n')
+    return '\n'.join(' '.join(line.split()) for line in comment.get_text().splitlines()).strip()
+
 def details(path):
     band=path.startswith('/bands/')
     doc=soup(get(path))
@@ -130,6 +143,7 @@ def details(path):
     data=dict(name=txt(info.h1),photo=img if img.startswith(ROOT+'/images/') else '',
               facts={txt(dt).rstrip(':'):txt(dt.find_next_sibling('dd')) for dt in info.select('dl dt')})
     if band:
+        data['band_comment']=band_comment(doc)
         data['members']={}
         for group in ('current','past','live','all'):
             data['members'][group]=[[txt(c) for c in tr.select('td')[:2]]
